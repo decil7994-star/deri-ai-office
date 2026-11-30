@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>DERI AI OFFICE — Dashboard</title>
+<style>
+:root{--bg:#0b1220;--panel:#121e30;--panel2:#19283d;--line:#263951;--text:#edf4ff;--muted:#9aadc5;--blue:#5798ff;--green:#39cf98;--amber:#f2bd62;--red:#ff7b86}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#0b1220,#101d31 60%,#0b1220);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.app{max-width:1240px;margin:auto;padding:20px}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0 22px;border-bottom:1px solid var(--line)}
+.brand{display:flex;gap:12px;align-items:center}.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#3478ed,#6b55d9);display:grid;place-items:center;font-size:24px;box-shadow:0 8px 25px #2455a655}
+h1{font-size:19px;margin:0;letter-spacing:.5px}.sub{color:var(--muted);font-size:12px}.status{border:1px solid #267b61;color:#7be1b7;background:#123b32;padding:6px 11px;border-radius:99px;font-size:12px}
+.hero{padding:26px 0 18px;display:flex;justify-content:space-between;gap:16px;align-items:end}.hero h2{font-size:28px;margin:0 0 4px}.hero p{margin:0;color:var(--muted)}
+.btn{border:0;border-radius:10px;padding:10px 14px;background:var(--blue);color:white;font-weight:650}.btn.secondary{background:#263951;color:#e8f1ff}.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+.grid{display:grid;gap:14px}.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.card{background:linear-gradient(180deg,#15243a,#111d2e);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 12px 30px #0002}.stat-label{color:var(--muted);font-size:13px}.stat-value{font-size:29px;font-weight:750;margin-top:6px}.stat-icon{float:right;font-size:21px}
+.layout{grid-template-columns:1.45fr 1fr;margin-top:16px}.section-title{display:flex;justify-content:space-between;align-items:center;margin:0 0 12px}.section-title h3{font-size:16px;margin:0}.muted{color:var(--muted)}
+.nav{display:flex;gap:8px;overflow:auto;padding:16px 0}.nav button{white-space:nowrap;border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:#132238;color:#c8d8ec}.nav button.active{background:#2457a3;border-color:#3979d7;color:white}
+.employee-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.employee{display:flex;align-items:center;gap:10px;background:#192a40;border:1px solid #2b405b;border-radius:12px;padding:11px}.avatar{width:38px;height:38px;border-radius:11px;background:#294d7b;display:grid;place-items:center;font-size:19px;flex-shrink:0}.employee strong{display:block;font-size:13px}.employee small{color:var(--muted)}
+.pill{font-size:11px;padding:3px 8px;border-radius:99px;background:#263951;color:#c7d8ed;margin-left:auto;white-space:nowrap}.pill.green{background:#123c32;color:#7be1b7}.pill.amber{background:#49391d;color:#ffd58a}
+.task{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}.task strong{font-size:13px}.task small{display:block;color:var(--muted)}
+input,select,textarea{width:100%;background:#0c1727;border:1px solid #30445f;color:var(--text);border-radius:10px;padding:11px;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--blue)}
+.formrow{display:flex;gap:8px;margin-top:10px}.formrow>*{min-width:0}.console{background:#0b1727;border:1px solid #263951;border-radius:12px;padding:13px;color:#d6e6fb;min-height:100px;white-space:pre-wrap;font-size:13px}
+.notice{border:1px solid #71572b;background:#302817;color:#ffdfa2;border-radius:12px;padding:12px;font-size:13px;margin-top:16px}
+footer{text-align:center;color:#70849e;font-size:12px;padding:24px 0}
+.hidden{display:none!important}
+@media(max-width:760px){.app{padding:14px}.stats{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.hero{align-items:start;flex-direction:column}.employee-list{grid-template-columns:1fr}.hero h2{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="brand"><div class="logo">✦</div><div><h1>DERI AI OFFICE</h1><div class="sub">AI CORPORATE MANAGEMENT SYSTEM</div></div></div>
+ <span class="status">● DASHBOARD AKTIF</span>
+</header>
+<section class="hero"><div><h2>Pusat Kendali Perusahaan</h2><p>Kelola tim virtual, tugas, dan produksi konten dalam satu tempat.</p></div><button class="btn" id="newTaskTop">＋ Buat tugas</button></section>
+<section class="grid stats">
+ <div class="card"><span class="stat-icon">👥</span><div class="stat-label">Divisi / Peran</div><div class="stat-value" id="statRoles">8</div></div>
+ <div class="card"><span class="stat-icon">📋</span><div class="stat-label">Total tugas</div><div class="stat-value" id="statTasks">4</div></div>
+ <div class="card"><span class="stat-icon">✅</span><div class="stat-label">Tugas selesai</div><div class="stat-value" id="statDone">1</div></div>
+ <div class="card"><span class="stat-icon">⚙️</span><div class="stat-label">Tugas berjalan</div><div class="stat-value" id="statRunning">2</div></div>
+</section>
+<nav class="nav" aria-label="Navigasi">
+ <button class="active" data-tab="overview">Ringkasan</button><button data-tab="team">Karyawan AI</button><button data-tab="tasks">Manajemen tugas</button><button data-tab="ceo">Ruang CEO + AI</button><button data-tab="reports">Laporan</button>
+</nav>
+<section id="overview" class="tab">
+ <div class="grid layout">
+  <div class="card"><div class="section-title"><h3>Aktivitas tugas</h3><span class="sub">Daftar pekerjaan</span></div><div id="taskPreview"></div></div>
+  <div class="card"><div class="section-title"><h3>Struktur organisasi</h3><span class="sub">8 peran AI</span></div><div class="employee-list" id="miniTeam"></div></div>
+ </div>
+</section>
+<section id="team" class="tab hidden">
+ <div class="card"><div class="section-title"><h3>Karyawan virtual</h3><span class="sub">Peran dan tanggung jawab</span></div><div class="employee-list" id="fullTeam"></div></div>
+</section>
+<section id="tasks" class="tab hidden">
+ <div class="grid layout">
+  <div class="card"><div class="section-title"><h3>Daftar tugas</h3><span class="sub">Status dapat diubah manual</span></div><div id="allTasks"></div></div>
+  <div class="card"><h3 style="margin-top:0">Tambah tugas baru</h3><form id="taskForm"><label class="sub">Nama pekerjaan</label><input id="taskName" required placeholder="Contoh: Buat 3 ide konten"><label class="sub">Penanggung jawab</label><select id="taskOwner"><option>CEO AI</option><option>Direktur AI</option><option>Penulis AI</option><option>Desainer AI</option><option>Editor AI</option><option>Social Media AI</option><option>Satgas AI</option><option>Analis AI</option></select><label class="sub">Status</label><select id="taskStatus"><option>Menunggu</option><option>Berjalan</option><option>Selesai</option></select><div style="margin-top:12px"><button class="btn" type="submit">Simpan tugas</button></div></form></div>
+ </div>
+</section>
+<section id="ceo" class="tab hidden">
+ <div class="grid layout">
+  <div class="card"><h3 style="margin-top:0">Ruang Komando CEO + AI Manager</h3><p class="muted">Kirim instruksi ke Gemini melalui Netlify Function. Pilih karyawan AI yang akan membantu.</p><label class="sub" for="aiAgent">Karyawan AI</label><select id="aiAgent"><option value="manager">AI Manager — Koordinator</option><option value="director">Direktur AI</option><option value="writer">Penulis AI</option><option value="designer">Desainer AI</option><option value="editor">Editor AI</option><option value="social">Social Media AI</option><option value="quality">Satgas AI</option><option value="analyst">Analis AI</option></select><label class="sub" for="command">Instruksi CEO</label><textarea id="command" rows="5" placeholder="Contoh: Buatkan 5 ide konten promosi DERI AI OFFICE untuk hari ini..."></textarea><div style="display:flex;gap:8px;align-items:center;margin-top:10px"><button class="btn" id="sendCommand">Kirim ke AI</button><span class="sub" id="aiState">Menunggu instruksi</span></div></div>
+  <div class="card"><h3 style="margin-top:0">Hasil kerja AI</h3><div class="console" id="commandLog">Belum ada hasil. Pilih karyawan AI dan kirim instruksi.</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn secondary" id="saveResult" disabled>Simpan hasil</button><button class="btn ghost" id="makeReviewTask" disabled>Buat tugas pemeriksaan CEO</button></div><p class="sub">Hasil AI adalah draf kerja. Simpan hasil ke arsip lokal atau buat tugas pemeriksaan CEO. Publikasi tetap menunggu persetujuan CEO.</p></div>
+ </div>
+</section>
+<section id="reports" class="tab hidden">
+ <div class="card"><h3 style="margin-top:0">Laporan operasional</h3><p class="muted">Ringkasan dihitung dari data tugas yang tersimpan pada browser/perangkat ini.</p><div id="reportText"></div><h3>Arsip hasil kerja AI</h3><div id="aiArchive"></div><button class="btn secondary" id="exportReport">Unduh laporan .txt</button></div>
+</section>
+<div class="notice"><strong>Catatan integrasi:</strong> Ini adalah dashboard frontend yang sudah bisa dipakai untuk mengelola tugas secara lokal. AI Manager berbasis Gemini tersedia setelah paket ini di-deploy dan GEMINI_API_KEY disetel pada Netlify Runtime/Functions. Pembuatan gambar/video, database bersama, kerja otomatis 24 jam, dan posting media sosial masih memerlukan integrasi tambahan. Jangan masukkan API key rahasia ke file HTML.</div>
+<footer>DERI AI OFFICE © 2026 · Dashboard + Gemini AI Manager</footer>
+</div>
+<script>
+const roles=[
+ ["👑","CEO AI","Pemimpin dan pemberi arahan"],
+ ["💼","Direktur AI","Koordinasi dan pembagian tugas"],
+ ["✍️","Penulis AI","Artikel, naskah, dan ide konten"],
+ ["🎨","Desainer AI","Konsep visual dan materi desain"],
+ ["🎬","Editor AI","Penyuntingan video dan materi"],
+ ["📱","Social Media AI","Kalender dan publikasi konten"],
+ ["🛡️","Satgas AI","Pemeriksaan mutu dan kepatuhan"],
+ ["📊","Analis AI","Evaluasi kinerja dan laporan"]
+];
+const initial=[
+ {name:"Membuat artikel berita",owner:"Penulis AI",status:"Berjalan"},
+ {name:"Membuat desain konten",owner:"Desainer AI",status:"Menunggu"},
+ {name:"Menyusun jadwal posting",owner:"Social Media AI",status:"Selesai"},
+ {name:"Memeriksa kualitas konten",owner:"Satgas AI",status:"Berjalan"}
+];
+let tasks;try{tasks=JSON.parse(localStorage.getItem("deriTasks")||"null")||initial}catch(e){tasks=initial}
+let commandHistory=[];let latestAIResult=null;let aiResults=[];try{aiResults=JSON.parse(localStorage.getItem("deriAIResults")||"[]")}catch(e){aiResults=[]}const $=id=>document.getElementById(id);
+function save(){localStorage.setItem("deriTasks",JSON.stringify(tasks));render()}
+function saveAIArchive(){localStorage.setItem("deriAIResults",JSON.stringify(aiResults));renderArchive()}
+function renderArchive(){const box=$("aiArchive");if(!box)return;box.innerHTML=aiResults.length?aiResults.slice(0,10).map((r,i)=>`<div class="task" style="display:block"><strong>${escapeHTML(r.agent)}</strong><small>${escapeHTML(r.date)} · ${escapeHTML(r.prompt)}</small><p style="white-space:pre-wrap;margin:8px 0">${escapeHTML(r.reply.slice(0,500))}${r.reply.length>500?"…":""}</p></div>`).join(""):'<p class="muted">Belum ada hasil yang diarsipkan.</p>';}
+function badge(s){return `<span class="pill ${s==="Selesai"?"green":s==="Berjalan"?"amber":""}">${s}</span>`}
+function taskHTML(t,i){return `<div class="task"><div><strong>${escapeHTML(t.name)}</strong><small>${escapeHTML(t.owner)}</small></div><div style="display:flex;gap:7px;align-items:center">${badge(t.status)}<button class="btn ghost" style="padding:6px 8px;font-size:12px" onclick="cycle(${i})">Ubah</button></div></div>`}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function cycle(i){tasks[i].status=tasks[i].status==="Menunggu"?"Berjalan":tasks[i].status==="Berjalan"?"Selesai":"Menunggu";save()}
+function teamHTML(){return roles.map(r=>`<div class="employee"><div class="avatar">${r[0]}</div><div><strong>${r[1]}</strong><small>${r[2]}</small></div></div>`).join("")}
+function render(){
+ $("statTasks").textContent=tasks.length;$("statDone").textContent=tasks.filter(t=>t.status==="Selesai").length;$("statRunning").textContent=tasks.filter(t=>t.status==="Berjalan").length;
+ $("taskPreview").innerHTML=tasks.slice(0,5).map(taskHTML).join("")||'<p class="muted">Belum ada tugas.</p>';
+ $("allTasks").innerHTML=tasks.map(taskHTML).join("")||'<p class="muted">Belum ada tugas.</p>';
+ $("miniTeam").innerHTML=roles.slice(0,4).map(r=>`<div class="employee"><div class="avatar">${r[0]}</div><div><strong>${r[1]}</strong><small>${r[2]}</small></div></div>`).join("");
+ $("fullTeam").innerHTML=teamHTML();
+ $("reportText").innerHTML=`<p>Total tugas: <strong>${tasks.length}</strong></p><p>Selesai: <strong>${tasks.filter(t=>t.status==="Selesai").length}</strong></p><p>Berjalan: <strong>${tasks.filter(t=>t.status==="Berjalan").length}</strong></p><p>Menunggu: <strong>${tasks.filter(t=>t.status==="Menunggu").length}</strong></p>`;
+}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.querySelectorAll(".tab").forEach(x=>x.classList.add("hidden"));$(b.dataset.tab).classList.remove("hidden")}));
+function goTasks(){document.querySelector('[data-tab="tasks"]').click();$("taskName").focus()}
+$("newTaskTop").addEventListener("click",goTasks);
+$("taskForm").addEventListener("submit",e=>{e.preventDefault();tasks.unshift({name:$("taskName").value.trim(),owner:$("taskOwner").value,status:$("taskStatus").value});$("taskName").value="";save()});
+$("sendCommand").addEventListener("click",async()=>{const v=$("command").value.trim();if(!v)return;const btn=$("sendCommand"),state=$("aiState"),out=$("commandLog");btn.disabled=true;state.textContent="AI sedang bekerja…";out.textContent="Menghubungi Gemini. Mohon tunggu…";try{const res=await fetch("/.netlify/functions/ai-manager",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:v,agent:$("aiAgent").value})});const data=await res.json();if(!res.ok)throw new Error(data.error||"Permintaan gagal.");out.textContent="HASIL: "+data.agent+"\n\n"+data.reply;state.textContent="Jawaban diterima";latestAIResult={agent:data.agent,prompt:v,reply:data.reply,date:new Date().toLocaleString("id-ID")};$("saveResult").disabled=false;$("makeReviewTask").disabled=false;$("command").value=""}catch(err){out.textContent="Belum berhasil: "+err.message+"\n\nPastikan ZIP terbaru sudah di-deploy dan GEMINI_API_KEY tersedia pada Netlify Runtime/Functions.";state.textContent="Perlu pemeriksaan"}finally{btn.disabled=false}});
+$("saveResult").addEventListener("click",()=>{if(!latestAIResult)return;aiResults.unshift(latestAIResult);saveAIArchive();$("saveResult").disabled=true;$("aiState").textContent="Hasil tersimpan di arsip perangkat ini"});
+$("makeReviewTask").addEventListener("click",()=>{if(!latestAIResult)return;tasks.unshift({name:"Periksa hasil: "+latestAIResult.prompt.slice(0,70),owner:"CEO Deri",status:"Menunggu"});save();$("aiState").textContent="Tugas pemeriksaan CEO dibuat";$("makeReviewTask").disabled=true});
+$("exportReport").addEventListener("click",()=>{const content="DERI AI OFFICE - LAPORAN\n"+new Date().toLocaleString("id-ID")+"\n\n"+tasks.map((t,i)=>`${i+1}. ${t.name} | ${t.owner} | ${t.status}`).join("\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([content],{type:"text/plain"}));a.download="laporan-deri-ai-office.txt";a.click();URL.revokeObjectURL(a.href)});
+render();renderArchive();
+</script>
+</body></html>
